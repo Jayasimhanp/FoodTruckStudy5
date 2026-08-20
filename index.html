@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Your Food Truck Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --navy:#052D84; --navy-light:#1745A8; --ink:#1A2744; --body:#2C3E4A;
+    --bg:#F7F7F5; --paper:#FFFFFF; --gold-bright:#FED600; --gold-muted:#C9920A;
+    --gold-tint:#FFF8D1; --line:#E3DFCE;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--body);font-family:'Inter',sans-serif;}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 24px 90px;}
+
+  header{background:var(--ink); color:#fff; padding:40px 24px 32px; margin-bottom:28px;}
+  header .inner{max-width:1280px;margin:0 auto;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright);margin:0 0 12px;}
+  h1{font-size:clamp(24px,4vw,34px);font-weight:800;margin:0 0 10px;line-height:1.2;}
+  header p{max-width:700px;color:#C7CCD4;font-size:15px;line-height:1.55;margin:0;}
+  .badges{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;}
+  .badge{font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.18);padding:5px 10px;border-radius:999px;}
+
+  .intro{background:var(--gold-tint); border:1px solid #EBD98A; border-radius:12px; padding:16px 20px; font-size:14px; line-height:1.6; margin-bottom:26px; color:var(--ink);}
+
+  .layout{display:grid; grid-template-columns:1fr 480px; gap:28px; align-items:start;}
+  @media (max-width:980px){ .layout{grid-template-columns:1fr;} }
+
+  .form-card{background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:24px 24px 20px; margin-bottom:16px;}
+  .form-head{display:flex; align-items:center; gap:12px; margin-bottom:6px;}
+  .num-circle{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .form-card h2{font-size:16.5px; font-weight:800; color:var(--ink); margin:0;}
+  .tip-box{background:var(--bg); border-left:3px solid var(--gold-muted); border-radius:0 8px 8px 0; padding:10px 13px; font-size:12.5px; line-height:1.5; color:var(--body); margin:12px 0 14px;}
+
+  .field{margin-bottom:12px;}
+  .field:last-child{margin-bottom:0;}
+  .field label{display:block; font-size:12.5px; font-weight:600; color:var(--ink); margin-bottom:5px;}
+  .field input[type=text], .field textarea{
+    width:100%; border:1.4px solid var(--line); border-radius:9px; padding:9px 12px;
+    font-family:'Inter',sans-serif; font-size:14px; color:var(--ink); background:var(--bg); outline:none;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--navy-light);}
+  .field textarea{min-height:64px; resize:vertical;}
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+
+  .actions{display:flex; gap:12px; margin-top:6px; flex-wrap:wrap;}
+  .btn{display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:15px; border-radius:10px; padding:14px 22px; cursor:pointer; border:none; font-family:'Inter',sans-serif;}
+  .btn-primary{background:var(--navy); color:#fff;}
+  .btn-primary:hover{background:var(--navy-light);}
+  .btn-ghost{background:var(--paper); color:var(--ink); border:1.4px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--navy);}
+  .arrow-circle{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:12px;}
+  .footnote{font-size:12px; color:#8a8578; margin-top:14px; line-height:1.6;}
+
+  /* ---------- Live mockup ---------- */
+  .preview-wrap{position:sticky; top:20px;}
+  .preview-label{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--gold-muted); font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px;}
+
+  .browser{background:var(--paper); border-radius:14px; overflow:hidden; box-shadow:0 16px 36px -16px rgba(26,39,68,.4); border:1px solid var(--line);}
+  .browser-bar{background:#ECEAE4; padding:10px 14px; display:flex; align-items:center; gap:8px;}
+  .dot{width:9px;height:9px;border-radius:50%;background:#D4CFC2;}
+  .url-pill{flex:1; background:#fff; border-radius:6px; padding:5px 10px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#9a9484; margin-left:6px;}
+
+  .site{background:#fff;}
+  .site-hero{background:var(--ink); color:#fff; padding:28px 24px 22px; text-align:center;}
+  .site-hero .biz-name{font-size:24px; font-weight:800; margin-bottom:4px;}
+  .site-hero .tagline{font-size:12.5px; color:var(--gold-bright); font-weight:600; margin-bottom:10px;}
+  .site-hero .bio{font-size:11.5px; color:#C7CCD4; line-height:1.5; max-width:380px; margin:0 auto;}
+  .site-hero .bio.empty, .site-section .stub{color:#b7b0a0; font-style:italic;}
+
+  .site-nav{display:flex; justify-content:center; gap:14px; background:var(--gold-bright); padding:8px; font-family:'IBM Plex Mono',monospace; font-size:9.5px; font-weight:700; color:var(--ink); text-transform:uppercase;}
+
+  .site-section{padding:16px 22px; border-bottom:1px solid var(--line);}
+  .site-section:last-child{border-bottom:none;}
+  .site-section .s-label{font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--gold-muted); font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;}
+  .site-section .s-body{font-size:12.5px; color:var(--ink); line-height:1.5; white-space:pre-line;}
+
+  .site-press{background:var(--gold-tint); text-align:center; font-size:11px; font-weight:700; color:var(--ink); padding:10px;}
+
+  .site-footer{background:var(--bg); padding:16px 22px; text-align:center; font-size:11.5px; color:var(--body); line-height:1.7;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <p class="eyebrow">Module 2 &middot; Components of a Food Truck Website</p>
+    <h1>Plan Your Food Truck Website</h1>
+    <p>Every section below is one part of a real food truck website. Fill in your own content for each, and watch a simple mockup of your site build itself. When you're done, download it as a PDF - a real content outline you can hand to a web developer or use to build the site yourself.</p>
+    <div class="badges">
+      <span class="badge">Not graded &middot; self-guided</span>
+      <span class="badge">Produces a usable content outline</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="intro">Websites have several sections. These are the ones that are most vital to any food truck business website. Answer the prompt in each section below the way you'd want your own site to read.</div>
+
+  <div class="layout">
+    <div class="form-col">
+
+      <div class="form-card">
+        <div class="form-head"><div class="num-circle">1</div><h2>Bio</h2></div>
+        <div class="tip-box">Information on who you are. Put your mission statement and values here. How did you start? Everyone loves a good story - for example, if you were a Wall Street bond trader who decided to start a food truck with zero experience, that's a great story for this section.</div>
+        <div class="two-col">
+          <div class="field"><label>Business name</label><input type="text" id="f-name" placeholder="e.g. Big Bill's Big Burgers"></div>
+          <div class="field"><label>Tagline</label><input type="text" id="f-tagline" placeholder="e.g. Bigger burgers, better bites"></div>
+        </div>
+        <div class="field"><label>Your story / bio</label><textarea id="f-bio" placeholder="Tell your story - how did you start, and what do you believe in?"></textarea></div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-head"><div class="num-circle">2</div><h2>Menu</h2></div>
+        <div class="tip-box">Make customers want and crave your food. More pictures will help - but for now, focus on the words that will make your menu attractive.</div>
+        <div class="field"><label>Menu highlights</label><textarea id="f-menu" placeholder="List a few signature items and what makes them special"></textarea></div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-head"><div class="num-circle">3</div><h2>Schedule</h2></div>
+        <div class="tip-box">Display information for only a week. If customers know you're in the same place every Wednesday, they'll be less inclined to come out this week.</div>
+        <div class="field"><label>This week's schedule</label><textarea id="f-schedule" placeholder="e.g. Tue-Thu: Downtown Plaza, 11am-2pm. Fri: Riverside Festival, 5-9pm."></textarea></div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-head"><div class="num-circle">4</div><h2>Catering</h2></div>
+        <div class="tip-box">Provide detailed information on your catering services. Ensure that all the terms are clear and concise.</div>
+        <div class="field"><label>Catering details</label><textarea id="f-catering" placeholder="What catering packages do you offer, and what should customers know?"></textarea></div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-head"><div class="num-circle">5</div><h2>Press</h2></div>
+        <div class="tip-box">If you've been reviewed or written up somewhere, put it here. Optional if you're just starting out.</div>
+        <div class="field"><label>Press mention (optional)</label><input type="text" id="f-press" placeholder="e.g. &quot;Best new food truck of 2026&quot; - Local Eats Weekly"></div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-head"><div class="num-circle">6</div><h2>Contact</h2></div>
+        <div class="tip-box">Give your customers a way to contact you. Provide an email address, a phone number, and your social media information.</div>
+        <div class="two-col">
+          <div class="field"><label>Email</label><input type="text" id="f-email" placeholder="e.g. hello@bigbillsburgers.com"></div>
+          <div class="field"><label>Phone</label><input type="text" id="f-phone" placeholder="e.g. (555) 123-4567"></div>
+        </div>
+        <div class="field"><label>Social media</label><input type="text" id="f-social" placeholder="e.g. @bigbillsburgers on Instagram and Facebook"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="downloadBtn">Download my website plan as PDF <span class="arrow-circle">&darr;</span></button>
+        <button class="btn btn-ghost" id="clearBtn">Clear all answers</button>
+      </div>
+      <p class="footnote">This activity is not graded and nothing you enter here is submitted automatically. The PDF includes both a visual mockup and a plain-text version of everything you enter, so you can hand it directly to a web developer.</p>
+    </div>
+
+    <div class="preview-wrap">
+      <div class="preview-label">Live preview</div>
+      <div class="browser" id="siteCard">
+        <div class="browser-bar">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          <div class="url-pill" id="pv-url">yourtruckname.com</div>
+        </div>
+        <div class="site">
+          <div class="site-hero">
+            <div class="biz-name" id="pv-name">Your Truck Name</div>
+            <div class="tagline" id="pv-tagline">Your tagline goes here</div>
+            <div class="bio empty" id="pv-bio">Your story will appear here once you fill it in.</div>
+          </div>
+          <div class="site-nav"><span>Menu</span><span>Schedule</span><span>Catering</span><span>Contact</span></div>
+          <div class="site-section">
+            <div class="s-label">Menu</div>
+            <div class="s-body stub" id="pv-menu">Your menu highlights will appear here.</div>
+          </div>
+          <div class="site-section">
+            <div class="s-label">This Week</div>
+            <div class="s-body stub" id="pv-schedule">Your schedule will appear here.</div>
+          </div>
+          <div class="site-section">
+            <div class="s-label">Catering</div>
+            <div class="s-body stub" id="pv-catering">Your catering info will appear here.</div>
+          </div>
+          <div class="site-press" id="pv-press-wrap" style="display:none;">
+            <span id="pv-press"></span>
+          </div>
+          <div class="site-footer" id="pv-footer">Add your email, phone, and social media above.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function val(id){ return document.getElementById(id).value.trim(); }
+
+function update(){
+  const name = val("f-name");
+  const tagline = val("f-tagline");
+  const bio = val("f-bio");
+  const menu = val("f-menu");
+  const schedule = val("f-schedule");
+  const catering = val("f-catering");
+  const press = val("f-press");
+  const email = val("f-email");
+  const phone = val("f-phone");
+  const social = val("f-social");
+
+  document.getElementById("pv-url").textContent = (name ? name.toLowerCase().replace(/[^a-z0-9]+/g,"") : "yourtruckname") + ".com";
+  document.getElementById("pv-name").textContent = name || "Your Truck Name";
+  document.getElementById("pv-tagline").textContent = tagline || "Your tagline goes here";
+
+  const bioEl = document.getElementById("pv-bio");
+  bioEl.textContent = bio || "Your story will appear here once you fill it in.";
+  bioEl.classList.toggle("empty", !bio);
+
+  const menuEl = document.getElementById("pv-menu");
+  menuEl.textContent = menu || "Your menu highlights will appear here.";
+  menuEl.classList.toggle("stub", !menu);
+
+  const schedEl = document.getElementById("pv-schedule");
+  schedEl.textContent = schedule || "Your schedule will appear here.";
+  schedEl.classList.toggle("stub", !schedule);
+
+  const catEl = document.getElementById("pv-catering");
+  catEl.textContent = catering || "Your catering info will appear here.";
+  catEl.classList.toggle("stub", !catering);
+
+  const pressWrap = document.getElementById("pv-press-wrap");
+  if(press){
+    pressWrap.style.display = "block";
+    document.getElementById("pv-press").textContent = "\u2605 " + press;
+  } else {
+    pressWrap.style.display = "none";
+  }
+
+  const footerParts = [email, phone, social].filter(Boolean);
+  document.getElementById("pv-footer").textContent = footerParts.length ? footerParts.join("  \u00b7  ") : "Add your email, phone, and social media above.";
+}
+
+document.querySelectorAll("input, textarea").forEach(el => el.addEventListener("input", update));
+update();
+
+document.getElementById("clearBtn").addEventListener("click", () => {
+  document.querySelectorAll("input[type=text], textarea").forEach(el => el.value = "");
+  update();
+});
+
+document.getElementById("downloadBtn").addEventListener("click", async () => {
+  const btn = document.getElementById("downloadBtn");
+  const originalText = btn.innerHTML;
+  btn.innerHTML = "Generating PDF...";
+  btn.disabled = true;
+  try {
+    const cardEl = document.getElementById("siteCard");
+    const canvas = await html2canvas(cardEl, { scale: 3, backgroundColor: "#FFFFFF" });
+    const imgData = canvas.toDataURL("image/png");
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: "pt", format: "letter" });
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+    const margin = 50;
+    let y = margin;
+
+    doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.setTextColor(5,45,132);
+    doc.text("Food Truck Website Content Plan", margin, y);
+    y += 18;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(120,120,120);
+    doc.text("Generated " + new Date().toLocaleDateString("en-US", {year:"numeric",month:"long",day:"numeric"}), margin, y);
+    y += 22;
+
+    const imgW = pageW - margin * 2;
+    const imgH = (canvas.height / canvas.width) * imgW;
+    doc.addImage(imgData, "PNG", margin, y, imgW, imgH);
+    y += imgH + 26;
+
+    function newPageIfNeeded(need){ if(y + need > pageH - margin){ doc.addPage(); y = margin; } }
+    function fieldOut(label, value){
+      newPageIfNeeded(30);
+      doc.setFont("helvetica","bold"); doc.setFontSize(10.5); doc.setTextColor(26,39,68);
+      doc.text(label, margin, y); y += 13;
+      doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(44,62,74);
+      const lines = doc.splitTextToSize(value || "(not filled in)", pageW - margin*2);
+      lines.forEach(line => { newPageIfNeeded(13); doc.text(line, margin, y); y += 13; });
+      y += 8;
+    }
+
+    newPageIfNeeded(24);
+    doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.setTextColor(5,45,132);
+    doc.text("Plain-text version (for your web developer)", margin, y);
+    y += 18;
+
+    fieldOut("Business name", val("f-name"));
+    fieldOut("Tagline", val("f-tagline"));
+    fieldOut("Bio", val("f-bio"));
+    fieldOut("Menu highlights", val("f-menu"));
+    fieldOut("This week's schedule", val("f-schedule"));
+    fieldOut("Catering details", val("f-catering"));
+    fieldOut("Press mention", val("f-press"));
+    fieldOut("Email", val("f-email"));
+    fieldOut("Phone", val("f-phone"));
+    fieldOut("Social media", val("f-social"));
+
+    doc.setFont("helvetica","italic"); doc.setFontSize(8.5); doc.setTextColor(140,140,140);
+    newPageIfNeeded(20);
+    doc.text("This worksheet is for planning only. It is not graded and was not submitted automatically.", margin, y);
+
+    const name = val("f-name") || "my-food-truck";
+    doc.save(`website-plan-${name.toLowerCase().replace(/\s+/g,"-")}.pdf`);
+  } catch (err) {
+    alert("Something went wrong generating the PDF. Please try again.");
+    console.error(err);
+  }
+  btn.innerHTML = originalText;
+  btn.disabled = false;
+});
+</script>
+
+</body>
+</html>
